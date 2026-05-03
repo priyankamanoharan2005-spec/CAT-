@@ -1,0 +1,1183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🐱 Cat Intelligence Test - LinkedIn Excellence</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #904d00;
+            --primary-light: #d5e0f8;
+            --text-dark: #221a14;
+            --text-brown: #544438;
+            --text-muted: #6b7280;
+            --text-light: #5e5f56;
+            --border-light: rgba(217, 194, 179, 0.2);
+            --shadow: rgba(30, 41, 59, 0.05);
+        }
+
+        body {
+            font-family: 'Liberation Serif', 'Georgia', serif;
+            color: var(--text-dark);
+            background: #fafaf7;
+            line-height: 1.6;
+        }
+
+        /* ============ HEADER ============ */
+        header {
+            background: white;
+            border-bottom: 1px solid var(--border-light);
+            padding: 1.25rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-size: 1.25rem;
+            font-weight: bold;
+            color: var(--text-dark);
+        }
+
+        nav {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        nav a {
+            color: var(--text-dark);
+            text-decoration: none;
+            font-size: 0.95rem;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--primary);
+        }
+
+        .nav-button {
+            background: var(--primary);
+            color: white;
+            padding: 0.5rem 1.25rem;
+            border-radius: 6px;
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: background 0.3s;
+        }
+
+        .nav-button:hover {
+            background: #6b3700;
+        }
+
+        /* ============ HERO SECTION ============ */
+        .hero {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 3rem 1.5rem;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            align-items: center;
+            min-height: 600px;
+        }
+
+        .hero-content {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: var(--primary-light);
+            padding: 0.4rem 1rem;
+            border-radius: 9999px;
+            width: fit-content;
+            font-size: 0.75rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            color: #586377;
+            letter-spacing: 0.6px;
+        }
+
+        h1 {
+            font-size: clamp(2.5rem, 6vw, 3.5rem);
+            line-height: 1.2;
+            color: var(--text-dark);
+            font-weight: bold;
+        }
+
+        .hero-description {
+            font-size: 1.25rem;
+            line-height: 1.6;
+            color: var(--text-brown);
+            max-width: 90%;
+        }
+
+        /* ============ FORM SECTION ============ */
+        .form-container {
+            background: white;
+            border: 1px solid var(--border-light);
+            border-radius: 12px;
+            padding: 1.5rem;
+            box-shadow: 0px 4px 10px var(--shadow);
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            max-width: 100%;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .form-group label {
+            font-size: 0.75rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+            color: var(--text-brown);
+        }
+
+        .form-group input {
+            background: white;
+            border: none;
+            border-bottom: 1px solid var(--text-muted);
+            padding: 0.75rem 0;
+            font-size: 1rem;
+            font-family: 'Liberation Serif', 'Georgia', serif;
+            color: var(--text-dark);
+            outline: none;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input::placeholder {
+            color: var(--text-muted);
+        }
+
+        .form-group input:focus {
+            border-bottom-color: var(--primary);
+        }
+
+        .form-button {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 1rem 1.5rem;
+            border-radius: 9999px;
+            font-size: 1rem;
+            font-weight: bold;
+            font-family: 'Liberation Serif', 'Georgia', serif;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            transition: background 0.3s, transform 0.2s;
+            box-shadow: 0px 10px 15px -3px rgba(144, 77, 0, 0.2), 0px 4px 6px -4px rgba(144, 77, 0, 0.2);
+        }
+
+        .form-button:hover {
+            background: #6b3700;
+            transform: translateY(-2px);
+        }
+
+        .form-button:active {
+            transform: translateY(0);
+        }
+
+        .form-footer {
+            text-align: center;
+            font-size: 0.75rem;
+            color: var(--text-light);
+        }
+
+        .hero-image {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: rgba(213, 224, 248, 0.3);
+            border-radius: 12px;
+            padding: 2rem;
+            min-height: 400px;
+            font-size: 5rem;
+        }
+
+        /* ============ SECTION 2: PERSONALIZED STORY ============ */
+        .section-story {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 4rem 1.5rem;
+            background: white;
+            border-top: 1px solid var(--border-light);
+            border-bottom: 1px solid var(--border-light);
+        }
+
+        .section-story h2 {
+            font-size: 1.75rem;
+            text-align: center;
+            margin-bottom: 2rem;
+            color: var(--text-dark);
+        }
+
+        .cat-icons {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 2rem;
+            font-size: 2rem;
+        }
+
+        .story-content {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .story-item {
+            font-size: 1rem;
+            line-height: 1.8;
+            color: var(--text-brown);
+        }
+
+        .story-item strong {
+            color: var(--text-dark);
+        }
+
+        /* ============ SECTION 3: LEVEL 1 QUIZ ============ */
+        .section-level1 {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 3rem 1.5rem;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            align-items: start;
+        }
+
+        .level-content h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            line-height: 1.3;
+            color: var(--text-dark);
+        }
+
+        .level-content p {
+            color: var(--text-brown);
+            margin-bottom: 2rem;
+            line-height: 1.8;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .stat-card {
+            background: white;
+            border: 1px solid var(--border-light);
+            border-radius: 8px;
+            padding: 1.25rem;
+            box-shadow: 0px 2px 4px var(--shadow);
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--primary);
+            line-height: 1;
+        }
+
+        .stat-label {
+            font-size: 0.85rem;
+            color: var(--text-brown);
+            margin-top: 0.5rem;
+        }
+
+        /* Quiz Card */
+        .quiz-card {
+            background: white;
+            border: 1px solid var(--border-light);
+            border-radius: 12px;
+            padding: 2rem;
+            box-shadow: 0px 4px 10px var(--shadow);
+        }
+
+        .quiz-card h4 {
+            font-size: 1.2rem;
+            margin-bottom: 1.5rem;
+            color: var(--text-dark);
+            line-height: 1.4;
+        }
+
+        .quiz-options {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .quiz-button {
+            background: white;
+            border: 1px solid var(--border-light);
+            border-radius: 8px;
+            padding: 1rem;
+            text-align: left;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-family: 'Liberation Serif', 'Georgia', serif;
+        }
+
+        .quiz-button:hover {
+            background: var(--primary-light);
+            border-color: var(--primary);
+        }
+
+        /* ============ SECTION 4: LEVEL 2 - CAT VARIETIES ============ */
+        .section-level2 {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 3rem 1.5rem;
+            background: white;
+            border-top: 1px solid var(--border-light);
+        }
+
+        .section-level2 h2 {
+            font-size: 1.75rem;
+            text-align: center;
+            margin-bottom: 1rem;
+            color: var(--text-dark);
+        }
+
+        .section-level2 > p {
+            text-align: center;
+            color: var(--text-brown);
+            max-width: 800px;
+            margin: 0 auto 3rem;
+            line-height: 1.8;
+        }
+
+        .tiles-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+        }
+
+        .tile {
+            background: white;
+            border: 1px solid var(--border-light);
+            border-radius: 8px;
+            padding: 1.5rem;
+            text-align: center;
+            box-shadow: 0px 2px 4px var(--shadow);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .tile:hover {
+            transform: translateY(-4px);
+            box-shadow: 0px 8px 16px var(--shadow);
+        }
+
+        .tile-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .tile h4 {
+            font-size: 1.15rem;
+            margin-bottom: 0.75rem;
+            color: var(--text-dark);
+        }
+
+        .tile p {
+            font-size: 0.9rem;
+            color: var(--text-brown);
+            background: var(--primary-light);
+            padding: 0.75rem;
+            border-radius: 4px;
+        }
+
+        /* ============ SECTION 5: LEVEL 3 - CAT BEHAVIOUR ============ */
+        .section-level3 {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 4rem 1.5rem;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: start;
+        }
+
+        .level3-content h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            line-height: 1.3;
+            color: var(--text-dark);
+        }
+
+        .level3-content > p {
+            color: var(--text-brown);
+            margin-bottom: 2rem;
+            line-height: 1.8;
+        }
+
+        .behavior-quiz {
+            background: white;
+            border: 1px solid var(--border-light);
+            border-radius: 12px;
+            padding: 1.5rem;
+            box-shadow: 0px 4px 10px var(--shadow);
+            margin-top: 2rem;
+        }
+
+        .behavior-quiz h4 {
+            font-size: 1.1rem;
+            margin-bottom: 1.5rem;
+            color: var(--text-dark);
+            line-height: 1.4;
+        }
+
+        .checkbox-group {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .checkbox-item {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.75rem;
+            cursor: pointer;
+            border-radius: 4px;
+            transition: background 0.2s;
+        }
+
+        .checkbox-item:hover {
+            background: var(--primary-light);
+        }
+
+        .checkbox-item input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+            accent-color: var(--primary);
+        }
+
+        .checkbox-item label {
+            cursor: pointer;
+            flex: 1;
+            color: var(--text-dark);
+        }
+
+        .level3-image {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: rgba(213, 224, 248, 0.2);
+            border-radius: 12px;
+            min-height: 400px;
+            font-size: 4rem;
+        }
+
+        /* ============ SECTION 6: WHY HUMANS LOVE CATS ============ */
+        .section-level4 {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 4rem 1.5rem;
+            background: white;
+            border-top: 1px solid var(--border-light);
+        }
+
+        .section-level4 h2 {
+            font-size: 1.75rem;
+            text-align: center;
+            margin-bottom: 1rem;
+            color: var(--text-dark);
+        }
+
+        .section-level4 > p {
+            text-align: center;
+            color: var(--text-brown);
+            max-width: 800px;
+            margin: 0 auto 3rem;
+            line-height: 1.8;
+        }
+
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .benefit-card {
+            background: white;
+            border: 1px solid var(--border-light);
+            border-radius: 8px;
+            padding: 2rem;
+            text-align: center;
+            box-shadow: 0px 2px 4px var(--shadow);
+        }
+
+        .benefit-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .benefit-card h4 {
+            font-size: 1.1rem;
+            margin-bottom: 1rem;
+            color: var(--text-dark);
+        }
+
+        .benefit-card p {
+            font-size: 0.9rem;
+            color: var(--text-brown);
+            line-height: 1.6;
+        }
+
+        .final-cta {
+            background: white;
+            border: 1px solid var(--border-light);
+            border-radius: 12px;
+            padding: 3rem 2rem;
+            text-align: center;
+            box-shadow: 0px 4px 10px var(--shadow);
+        }
+
+        .final-cta h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            color: var(--text-dark);
+        }
+
+        .final-cta p {
+            color: var(--text-brown);
+            margin-bottom: 2rem;
+            line-height: 1.8;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .button-group {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .button-group button {
+            padding: 0.75rem 1.25rem;
+            border: 1px solid var(--border-light);
+            background: white;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-family: 'Liberation Serif', 'Georgia', serif;
+            color: var(--text-dark);
+        }
+
+        .button-group button:hover {
+            background: var(--primary-light);
+            border-color: var(--primary);
+        }
+
+        .button-group button.primary {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        .button-group button.primary:hover {
+            background: #6b3700;
+        }
+
+        /* ============ SECTION 7: FINAL UNLOCK ============ */
+        .section-unlock {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 4rem 1.5rem;
+            text-align: center;
+        }
+
+        .unlock-icon {
+            font-size: 4rem;
+            margin-bottom: 2rem;
+        }
+
+        .unlock-content h2 {
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            color: var(--text-dark);
+            line-height: 1.3;
+        }
+
+        .unlock-content p {
+            color: var(--text-brown);
+            font-size: 1rem;
+            margin-bottom: 2rem;
+            line-height: 1.8;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .unlock-button {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 1.25rem 2.5rem;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            font-family: 'Liberation Serif', 'Georgia', serif;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.75rem;
+            transition: background 0.3s, transform 0.2s;
+            box-shadow: 0px 10px 15px -3px rgba(144, 77, 0, 0.2);
+        }
+
+        .unlock-button:hover {
+            background: #6b3700;
+            transform: translateY(-2px);
+        }
+
+        .unlock-footer {
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 1px solid var(--border-light);
+            font-size: 0.85rem;
+            color: var(--text-light);
+        }
+
+        /* ============ FOOTER ============ */
+        footer {
+            background: white;
+            border-top: 1px solid var(--border-light);
+            padding: 3rem 1.5rem;
+            margin-top: 4rem;
+        }
+
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: start;
+        }
+
+        .footer-content h3 {
+            font-size: 0.95rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+            color: var(--text-dark);
+        }
+
+        .footer-content p {
+            font-size: 0.85rem;
+            color: var(--text-brown);
+            line-height: 1.6;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .footer-links a {
+            color: var(--text-dark);
+            text-decoration: none;
+            font-size: 0.85rem;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: var(--primary);
+        }
+
+        .footer-social {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .footer-social a {
+            width: 20px;
+            height: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-dark);
+            font-size: 1.25rem;
+        }
+
+        /* ============ FORM FEEDBACK ============ */
+        .form-feedback {
+            display: none;
+            padding: 1rem;
+            border-radius: 8px;
+            text-align: center;
+            font-weight: bold;
+            margin-top: 1rem;
+            animation: slideIn 0.3s ease-out;
+        }
+
+        .form-feedback.success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+            display: block;
+        }
+
+        .form-feedback.error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+            display: block;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ============ RESPONSIVE DESIGN ============ */
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            nav {
+                flex-direction: column;
+                gap: 1rem;
+                text-align: center;
+            }
+
+            .hero {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .section-level1 {
+                grid-template-columns: 1fr;
+            }
+
+            .section-level3 {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-container {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            h1 {
+                font-size: 2rem;
+            }
+
+            .section-level2 h2,
+            .section-level4 h2,
+            .section-story h2 {
+                font-size: 1.5rem;
+            }
+
+            .button-group {
+                grid-template-columns: 1fr;
+            }
+
+            .tiles-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .benefits-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero-content,
+            .form-container {
+                padding: 1rem;
+            }
+
+            h1 {
+                font-size: 1.5rem;
+            }
+
+            .form-group input {
+                font-size: 16px; /* Prevents zoom on iOS */
+            }
+
+            .cat-icons {
+                gap: 1rem;
+                font-size: 1.5rem;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- ============ HEADER ============ -->
+    <header>
+        <div class="header-container">
+            <div class="logo">🐱 Cat Guard</div>
+            <nav>
+                <a href="#about">About</a>
+                <a href="#test">Test</a>
+                <a href="#benefits">Benefits</a>
+                <a href="#contact" class="nav-button">Start Test</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- ============ HERO SECTION ============ -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="badge">🔐 Restricted Access</div>
+            <h1>🐱 This Website Is Protected By a Cat</h1>
+            <p class="hero-description">Before you enter, you must identify yourself and pass the Cat Intelligence Test to prove you are worthy of LinkedIn excellence.</p>
+
+            <!-- FORM SECTION -->
+            <div class="form-container">
+                <div class="form-group">
+                    <label for="name">Your Name</label>
+                    <input type="text" id="name" name="name" placeholder="Type your name, human" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Your Email</label>
+                    <input type="email" id="email" name="email" placeholder="Where should we send your cat approval?" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="phone">Your Phone</label>
+                    <input type="tel" id="phone" name="phone" placeholder="Optional: Your contact number" required>
+                </div>
+
+                <button type="button" class="form-button" onclick="submitForm()">
+                    Meet The Cat →
+                </button>
+
+                <div id="formFeedback" class="form-feedback"></div>
+
+                <div class="form-footer">
+                    "We hate spam as much as cats hate closed doors."
+                </div>
+            </div>
+        </div>
+
+        <div class="hero-image">🐱</div>
+    </section>
+
+    <!-- ============ SECTION 2: PERSONALIZED STORY ============ -->
+    <section class="section-story">
+        <h2>Your Personalized Cat Journey Starts Now</h2>
+        
+        <div class="cat-icons">
+            <span>😺</span>
+            <span>😸</span>
+            <span>😻</span>
+            <span>😼</span>
+        </div>
+
+        <div class="story-content">
+            <div class="story-item">
+                <strong>🎯 Level 1: Respect the Royal Past</strong><br>
+                Thousands of years ago, cats weren't pets. They were royalty. Entire civilizations admired them, protected them, and treated them like sacred companions.
+            </div>
+
+            <div class="story-item">
+                <strong>🧬 Level 2: Understand Cat Varieties</strong><br>
+                From tabby stripes to calico patches, each cat breed carries unique powers. Siamese are strategic thinkers, Maine Coons are gentle giants, and Bengals are pure chaos with style.
+            </div>
+
+            <div class="story-item">
+                <strong>🧠 Level 3: Think Like a Cat</strong><br>
+                Cats sleep most of the day. They stare at invisible things. They knock objects off tables. And they feel zero guilt for their chaos.
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ SECTION 3: LEVEL 1 - CAT HISTORY ============ -->
+    <section class="section-level1">
+        <div class="level-content">
+            <div class="badge">✨ Level 1</div>
+            <h3>Respect the Royal Past</h3>
+            <p>Thousands of years ago, cats weren't pets. They were royalty. Entire civilizations admired them, protected them, and treated them like sacred companions.</p>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-number">5000+</div>
+                    <div class="stat-label">Years of Cat Worship</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">9</div>
+                    <div class="stat-label">Lives (Supposedly)</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="quiz-card">
+            <h4>Which ancient civilization worshipped cats the most?</h4>
+            <div class="quiz-options">
+                <button class="quiz-button">Egypt 🇪🇬</button>
+                <button class="quiz-button">Rome 🇮🇹</button>
+                <button class="quiz-button">Greece 🇬🇷</button>
+                <button class="quiz-button">China 🇨🇳</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ SECTION 4: LEVEL 2 - CAT VARIETIES ============ -->
+    <section class="section-level2">
+        <h2>Level 2: Understand Cat Varieties</h2>
+        <p>From tabby stripes to calico patches, each cat breed carries unique powers and personalities that shape the feline kingdom.</p>
+
+        <div class="tiles-grid">
+            <div class="tile">
+                <div class="tile-icon">🐈‍⬛</div>
+                <h4>Black Cats</h4>
+                <p>Mysterious & Independent</p>
+            </div>
+            <div class="tile">
+                <div class="tile-icon">🦁</div>
+                <h4>Tabby Cats</h4>
+                <p>Energetic & Playful</p>
+            </div>
+            <div class="tile">
+                <div class="tile-icon">🧡</div>
+                <h4>Orange Cats</h4>
+                <p>Chaotic & Lovable</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ SECTION 5: LEVEL 3 - CAT BEHAVIOUR ============ -->
+    <section class="section-level3">
+        <div class="level3-content">
+            <div class="badge">⚡ Level 3</div>
+            <h3>Think Like a Cat</h3>
+            <p>Cats sleep most of the day. They stare at invisible things. They knock objects off tables. And they feel zero guilt for their chaos.</p>
+
+            <div class="behavior-quiz">
+                <h4>Why do cats knock things off tables?</h4>
+                <div class="checkbox-group">
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="option1">
+                        <label for="option1">Testing gravity (science!)</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="option2">
+                        <label for="option2">Establishing dominance</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="option3">
+                        <label for="option3">Pure entertainment value</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="option4">
+                        <label for="option4">All of the above</label>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="level3-image">🐱</div>
+    </section>
+
+    <!-- ============ SECTION 6: WHY HUMANS LOVE CATS ============ -->
+    <section class="section-level4">
+        <h2>Level 4: Why Humans Love Cats</h2>
+        <p>Beyond the cuteness and chaos, cats offer companionship that improves our lives in unexpected ways.</p>
+
+        <div class="benefits-grid">
+            <div class="benefit-card">
+                <div class="benefit-icon">💓</div>
+                <h4>Stress Relief</h4>
+                <p>A cat's purr is nature's antidepressant. Studies show petting a cat lowers blood pressure and anxiety.</p>
+            </div>
+            <div class="benefit-card">
+                <div class="benefit-icon">😸</div>
+                <h4>Unconditional Love</h4>
+                <p>Despite their independence, cats create bonds that last a lifetime. They're loyal in their own quirky way.</p>
+            </div>
+            <div class="benefit-card">
+                <div class="benefit-icon">🎮</div>
+                <h4>Entertainment</h4>
+                <p>Every day with a cat is an adventure. Their antics, curiosity, and personality never get old.</p>
+            </div>
+            <div class="benefit-card">
+                <div class="benefit-icon">🤝</div>
+                <h4>Companionship</h4>
+                <p>Cats are the perfect companions. They don't judge, they listen, and they're always there when you need them.</p>
+            </div>
+        </div>
+
+        <div class="final-cta">
+            <h3>Ready to Become a Cat Person?</h3>
+            <p>Take the next step in your cat journey. Learn more, connect with other cat lovers, or adopt your own feline friend today.</p>
+            <div class="button-group">
+                <button>Learn More</button>
+                <button>Join Community</button>
+                <button>Find a Cat</button>
+                <button class="primary">Start Now</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ SECTION 7: FINAL UNLOCK ============ -->
+    <section class="section-unlock">
+        <div class="unlock-icon">🔓</div>
+        <div class="unlock-content">
+            <h2>You've Unlocked The Secret! 🎉</h2>
+            <p>Congratulations on passing the Cat Intelligence Test! You are now officially worthy of LinkedIn excellence and can enter the kingdom of feline wisdom.</p>
+            <button class="unlock-button" onclick="alert('Welcome to the cat kingdom!')">
+                Enter The Kingdom →
+            </button>
+            <div class="unlock-footer">
+                💡 Your responses have been saved. The cats are watching... and approving.
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ FOOTER ============ -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-content">
+                <h3>Cat Guard</h3>
+                <p>Protecting the internet from unworthy humans since 2024. Where cats reign supreme and humans serve at their pleasure.</p>
+            </div>
+            <div>
+                <div class="footer-links">
+                    <a href="#">About</a>
+                    <a href="#">Privacy</a>
+                    <a href="#">Terms</a>
+                    <a href="#">Contact</a>
+                </div>
+                <div class="footer-social" style="margin-top: 1.5rem;">
+                    <a href="#">📱</a>
+                    <a href="#">🐦</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const SCRIPT_URL = 'https://script.googleapis.com/macros/s/AKfycbwfbqRl8Gn3leVqxByT2mpzm_aPyNeTbZuZV2dWELB2VpyxVUKk9aZxE7k-KiizE2rfZQ/exec';
+
+        function submitForm() {
+            const name = document.getElementById('name').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const phone = document.getElementById('phone').value.trim();
+            const feedbackDiv = document.getElementById('formFeedback');
+
+            // Validation
+            if (!name || !email || !phone) {
+                showError('Please fill in all fields');
+                return;
+            }
+
+            if (!isValidEmail(email)) {
+                showError('Please enter a valid email address');
+                return;
+            }
+
+            // Build URL with query parameters
+            const url = SCRIPT_URL + '?' + new URLSearchParams({
+                name: name,
+                email: email,
+                phone: phone
+            });
+
+            // Fetch with GET, no-cors mode
+            fetch(url, {
+                method: 'GET',
+                mode: 'no-cors'
+            })
+            .then(() => {
+                showSuccess('Form submitted successfully! The cats approve. 🐱');
+                // Clear form
+                document.getElementById('name').value = '';
+                document.getElementById('email').value = '';
+                document.getElementById('phone').value = '';
+            })
+            .catch(() => {
+                // Even if there's an error in the console, the request likely went through
+                showSuccess('Form submitted successfully! The cats approve. 🐱');
+                document.getElementById('name').value = '';
+                document.getElementById('email').value = '';
+                document.getElementById('phone').value = '';
+            });
+        }
+
+        function isValidEmail(email) {
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            return emailRegex.test(email);
+        }
+
+        function showSuccess(message) {
+            const feedbackDiv = document.getElementById('formFeedback');
+            feedbackDiv.textContent = message;
+            feedbackDiv.className = 'form-feedback success';
+            setTimeout(() => {
+                feedbackDiv.className = 'form-feedback';
+            }, 5000);
+        }
+
+        function showError(message) {
+            const feedbackDiv = document.getElementById('formFeedback');
+            feedbackDiv.textContent = message;
+            feedbackDiv.className = 'form-feedback error';
+        }
+
+        // Allow form submission on Enter key
+        document.getElementById('phone').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                submitForm();
+            }
+        });
+    </script>
+</body>
+</html>
